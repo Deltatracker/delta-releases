@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delta: sleep, HRV and recovery for Android</title>
+<meta name="description" content="Delta turns your fitness tracker's data into clear answers: Charge, recovery, sleep and HRV, worked out on your phone. For Fitbit Air and any tracker on Health Connect.">
+<meta name="theme-color" content="#09090B">
+<meta property="og:title" content="Delta: sleep, HRV and recovery for Android">
+<meta property="og:description" content="Delta turns your fitness tracker's data into clear answers: Charge, recovery, sleep and HRV, worked out on your phone. For Fitbit Air and any tracker on Health Connect.">
+<meta property="og:image" content="site/icon.png">
+<link rel="icon" href="site/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body data-page="home">
+<div class="wrap">
+<header class="top"><a class="brand" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="26 26 56 56"><defs><linearGradient id="g" x1="32" y1="72" x2="76" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FBF8C"/><stop offset="1" stop-color="#9BFFE0"/></linearGradient></defs><path d="M54,30.99 L76.53,70 L31.47,70Z" fill="url(#g)" stroke="url(#g)" stroke-width="7.6" stroke-linejoin="round"/><path d="M34.11,64.65 L44.82,64.65 L49.41,57 L54.77,69.24 L59.36,50.88 L63.95,64.65 L73.89,64.65" fill="none" stroke="#0B0B0D" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Delta</a><nav class="toplinks"><a href="roadmap/">Roadmap</a><a href="ideas/">Ideas</a><a href="report/">Report a bug</a></nav></header>
+
+<style>
+.hero { display:grid; gap:28px; margin-top:34px; }
+.hero h1 { font-family:Sora,sans-serif; font-weight:300; font-size:38px; line-height:44px; letter-spacing:-1px; margin:0; }
+.hero p { font-size:16px; line-height:23px; color:var(--ink2); margin:14px 0 0; max-width:480px; }
+.ctas { display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+.small { font-size:12.5px; color:var(--ink3); margin-top:12px; }
+.today { padding:18px; position:relative; overflow:hidden; }
+.today::before { content:""; position:absolute; inset:0; background:radial-gradient(80% 60% at 85% 0%,rgba(61,235,176,0.14),transparent 70%); }
+.today > * { position:relative; }
+.trow { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink2); }
+.cellrow { display:flex; align-items:flex-end; gap:16px; margin-top:14px; }
+.cell { width:58px; height:92px; border-radius:16px; border:2px solid rgba(61,235,176,0.5); position:relative; padding:5px; display:flex; align-items:flex-end; }
+.cell::after { content:""; position:absolute; left:19px; top:-7px; width:16px; height:6px; border-radius:3px; background:rgba(61,235,176,0.5); }
+.cell b { display:block; width:100%; height:0; border-radius:10px; background:linear-gradient(180deg,var(--mint-hi),var(--mint)); transition:height 1.3s cubic-bezier(.2,.8,.2,1) .3s; }
+.cell.go b { height:72%; }
+.tiles { display:flex; gap:10px; margin-top:16px; }
+.tiles div { flex:1; border-radius:16px; background:rgba(255,255,255,0.04); padding:10px 12px; font-size:12px; color:var(--ink2); }
+.tiles .num { display:block; font-size:22px; margin-top:2px; color:var(--ink); }
+.feats { display:grid; gap:12px; margin-top:14px; }
+.feat { padding:18px; }
+.feat .ic { width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+.feat h3 { font-size:17px; font-weight:600; margin:14px 0 0; }
+.feat p { font-size:14.5px; line-height:21px; color:var(--ink2); margin:6px 0 0; }
+@media (min-width:600px) { .ctas { flex-direction:row; } .feats { grid-template-columns:1fr 1fr; } }
+@media (min-width:900px) {
+  .hero { grid-template-columns:1.1fr .9fr; align-items:center; margin-top:80px; gap:60px; }
+  .hero h1 { font-size:58px; line-height:64px; letter-spacing:-1.6px; }
+  .hero p { font-size:18px; line-height:27px; margin-top:20px; }
+  .today { transform:rotate(-2deg); }
+  .feats { grid-template-columns:repeat(4,1fr); gap:16px; margin-top:80px; }
+}
+</style>
+<section class="hero">
+ <div class="rise">
+  <h1>Your tracker's data, finally clear.</h1>
+  <p>Sleep, HRV and recovery from your fitness tracker. Worked out on your phone, and it stays there.</p>
+  <div class="ctas"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.airdash.app" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="#06140F"/></svg>Get it on Google Play</a><a class="btn" href="roadmap/">See what's coming</a></div>
+  <div class="small">Android · Fitbit Air and any tracker on Health Connect</div>
+ </div>
+ <div class="card today rise" style="animation-delay:120ms" aria-label="A sample of Delta's Today screen">
+  <div class="trow"><span>Today · sample</span><span class="chip" style="background:rgba(61,235,176,.12);color:var(--mint)"><i></i>Recovered</span></div>
+  <div class="cellrow"><div class="cell" id="cell"><b></b></div><div><div class="num" style="font-size:52px;line-height:52px" data-count="72">0</div><div style="font-size:13px;color:var(--ink2);margin-top:4px">Charge · lasts past bedtime</div></div></div>
+  <div class="tiles"><div>Recovery<span class="num" style="color:var(--mint)">81%</span></div><div>Sleep<span class="num" style="color:var(--lav)">7h 42m</span></div><div>HRV<span class="num">54</span></div></div>
+ </div>
+</section>
+<div class="eyebrow" style="margin:44px 0 0 4px">What Delta does</div>
+<section class="feats">
+ <div class="card feat rise" style="animation-delay:200ms"><div class="ic" style="background:rgba(61,235,176,.13)"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="15" rx="3" fill="none" stroke="#3DEBB0" stroke-width="1.8"/><rect x="7" y="9" width="6" height="6.5" rx="1.2" fill="#3DEBB0"/><rect x="8" y="1" width="4" height="2" rx="1" fill="#3DEBB0"/></svg></div><h3>Charge</h3><p>Your energy today as one number. It drains with effort and stress, refills with rest, and tells you if it lasts until bedtime.</p></div>
+ <div class="card feat rise" style="animation-delay:260ms"><div class="ic" style="background:rgba(185,174,255,.13)"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M1 12c3 0 3-5 6-5s3 7 6 7 3-6 6-6" fill="none" stroke="#B9AEFF" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Sleep as an ocean</h3><p>Deep, light, REM and awake time as waves, with the sleep you actually need after a hard day.</p></div>
+ <div class="card feat rise" style="animation-delay:320ms"><div class="ic" style="background:rgba(127,212,255,.13)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 3v14M4 6h9M4 10h12M4 14h6" stroke="#7FD4FF" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Your day on one timeline</h3><p>Meals, water, workouts, moods and walks at the time they happened. Log anything in a tap.</p></div>
+ <div class="card feat rise" style="animation-delay:380ms"><div class="ic" style="background:rgba(61,235,176,.13)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6z" fill="none" stroke="#3DEBB0" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="#3DEBB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Private by design</h3><p>No account, no ads, no tracking. Your health data never leaves your phone.</p></div>
+</section>
+<footer class="foot"><a href="privacy/">Privacy</a><a href="mailto:deltalabs.app@gmail.com">Contact</a><a href="https://play.google.com/store/apps/details?id=com.airdash.app" target="_blank" rel="noopener">Google Play</a></footer>
+<div class="fine">Delta isn't a medical device.</div>
+</div>
+<script src="site/app.js"></script>
+<script>
+(function(){
+  const cell=document.getElementById('cell'); const n=document.querySelector('[data-count]');
+  requestAnimationFrame(()=>cell.classList.add('go'));
+  const to=+n.dataset.count, t0=performance.now()+300, dur=1300;
+  function f(t){ const p=Math.min(1,Math.max(0,(t-t0)/dur)); const e=1-Math.pow(1-p,3); n.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f); }
+  if (Delta.reduce) n.textContent=to; else requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>
