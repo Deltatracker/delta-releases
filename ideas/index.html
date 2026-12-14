@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ideas · Delta</title>
+<meta name="description" content="Suggest a feature for Delta and vote on the ideas you want most.">
+<meta name="theme-color" content="#09090B">
+<meta property="og:title" content="Ideas · Delta">
+<meta property="og:description" content="Suggest a feature for Delta and vote on the ideas you want most.">
+<meta property="og:image" content="../site/icon.png">
+<link rel="icon" href="../site/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site/style.css">
+</head>
+<body data-page="ideas">
+<div class="wrap">
+<header class="top"><a class="brand" href="../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="26 26 56 56"><defs><linearGradient id="g" x1="32" y1="72" x2="76" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FBF8C"/><stop offset="1" stop-color="#9BFFE0"/></linearGradient></defs><path d="M54,30.99 L76.53,70 L31.47,70Z" fill="url(#g)" stroke="url(#g)" stroke-width="7.6" stroke-linejoin="round"/><path d="M34.11,64.65 L44.82,64.65 L49.41,57 L54.77,69.24 L59.36,50.88 L63.95,64.65 L73.89,64.65" fill="none" stroke="#0B0B0D" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Delta</a><nav class="toplinks"><a href="../roadmap/">Roadmap</a><a href="../ideas/" class="on">Ideas</a><a href="../report/">Report a bug</a></nav></header>
+
+<style>
+.ilay { display:grid; gap:24px; margin-top:24px; }
+.suggest { padding:6px 6px 6px 18px; border-radius:24px; display:flex; align-items:center; gap:10px; }
+.suggest input { flex:1; min-width:0; background:none; border:0; outline:none; font-size:16px; height:44px; }
+.suggest input::placeholder { color:var(--ink3); }
+.more-in { display:none; margin-top:10px; padding:14px 16px; border-radius:20px; }
+.more-in.on { display:block; animation:rise 400ms var(--snap); }
+.more-in textarea { width:100%; min-height:70px; background:none; border:0; outline:none; resize:vertical; font-size:15px; line-height:21px; }
+.more-in textarea::placeholder { color:var(--ink3); }
+.hint { font-size:12.5px; color:var(--ink3); margin:8px 0 0 6px; }
+.filters { display:flex; gap:8px; margin-top:22px; }
+.filters button { height:34px; padding:0 14px; border-radius:17px; border:0; background:none; color:var(--ink2); font-size:14px; cursor:pointer; transition:background 200ms, color 200ms; }
+.filters button.on { background:rgba(255,255,255,0.10); color:var(--ink); font-weight:600; }
+.idea { padding:14px 14px 14px 16px; border-radius:22px; margin-top:10px; display:flex; gap:14px; align-items:center; }
+.idea .t { flex:1; min-width:0; }
+.idea b { display:block; font-size:16px; font-weight:600; }
+.idea p { font-size:14px; line-height:20px; color:var(--ink2); margin:4px 0 0; overflow-wrap:anywhere; }
+.idea .chip { margin-top:10px; }
+.vote { flex:none; width:54px; height:62px; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); color:var(--ink2); transition:background 260ms var(--snap), border-color 260ms, color 260ms, transform 180ms var(--snap); }
+.vote:active { transform:scale(.92); }
+.vote svg { transition:transform 380ms var(--spring); }
+.vote.on { background:rgba(61,235,176,0.16); border-color:rgba(61,235,176,0.45); color:var(--mint); }
+.vote.on svg { transform:translateY(-2px) scale(1.15); }
+.vote .num { font-size:16px; }
+.how { padding:22px; }
+.how ol { list-style:none; margin:16px 0 0; padding:0; }
+.how li { display:flex; gap:14px; margin-top:16px; }
+.how li:first-child { margin-top:0; }
+.how li i { flex:none; width:28px; height:28px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; font-style:normal; }
+.how li b { display:block; font-size:15px; font-weight:600; }
+.how li span { display:block; font-size:13.5px; line-height:19px; color:var(--ink2); margin-top:2px; }
+.empty { color:var(--ink3); font-size:14px; margin:20px 6px; }
+@media (min-width:900px) { .ilay { grid-template-columns:1fr 340px; gap:28px; align-items:start; margin-top:34px; } .how { position:sticky; top:24px; } }
+</style>
+<h1 class="h1 rise">Ideas</h1>
+<p class="sub rise" style="animation-delay:60ms">Suggest what Delta should do next, and vote for the ideas you want most.</p>
+<div class="ilay">
+ <div>
+  <form id="suggest" class="rise" style="animation-delay:100ms" autocomplete="off">
+   <div class="card suggest"><input id="ititle" maxlength="120" placeholder="I'd like Delta to…" aria-label="Your idea"><button class="btn lav" style="height:44px" id="isend" type="submit">Suggest</button></div>
+   <div class="card more-in" id="imore"><textarea id="ibody" maxlength="600" placeholder="Anything else? Why it would help you (optional)"></textarea></div>
+   <div class="hint">New ideas appear after a quick check. No name is shown.</div>
+  </form>
+  <div class="filters" role="tablist"><button class="on" data-f="top">Top</button><button data-f="new">New</button><button data-f="shipped">Shipped</button></div>
+  <div id="list" aria-live="polite"></div>
+ </div>
+ <aside class="card how rise" style="animation-delay:160ms">
+  <div class="eyebrow">How ideas work</div>
+  <ol>
+   <li><i style="background:rgba(185,174,255,.13);color:var(--lav)">1</i><div><b>Suggest</b><span>Write it in a line or two.</span></div></li>
+   <li><i style="background:rgba(255,255,255,.07);color:var(--ink2)">2</i><div><b>Quick check</b><span>So the list stays useful. Usually within a day.</span></div></li>
+   <li><i style="background:rgba(127,212,255,.13);color:var(--sky)">3</i><div><b>Vote</b><span>Everyone can upvote. One vote per person.</span></div></li>
+   <li><i style="background:rgba(61,235,176,.13);color:var(--mint)">4</i><div><b>On the roadmap</b><span>Picked ideas move to Next or Building now.</span></div></li>
+   <li><i style="background:rgba(61,235,176,.13);color:var(--mint)">5</i><div><b>Shipped</b><span>It lands in an update, and you hear about it.</span></div></li>
+  </ol>
+ </aside>
+</div>
+<footer class="foot"><a href="../privacy/">Privacy</a><a href="mailto:deltalabs.app@gmail.com">Contact</a><a href="https://play.google.com/store/apps/details?id=com.airdash.app" target="_blank" rel="noopener">Google Play</a></footer>
+<div class="fine">Delta isn't a medical device.</div>
+</div>
+<script src="../site/app.js"></script>
+<script>
+(function(){
+  const ST={under_review:['Under review','#A7A39C'],on_roadmap:['On the roadmap','#7FD4FF'],building:['Building now','#3DEBB0'],shipped:['Shipped','#3DEBB0']};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let all=[], filter='top';
+  const mine=()=>{ try{return JSON.parse(Delta.store.get('delta_votes')||'{}');}catch(e){return {};} };
+  const saveMine=m=>Delta.store.set('delta_votes',JSON.stringify(m));
+  function render(){
+    const m=mine(); let rows=all.slice();
+    if(filter==='top') rows=rows.filter(i=>i.status!=='shipped').sort((a,b)=>b.votes-a.votes||b.created_at.localeCompare(a.created_at));
+    if(filter==='new') rows=rows.filter(i=>i.status!=='shipped').sort((a,b)=>b.created_at.localeCompare(a.created_at));
+    if(filter==='shipped') rows=rows.filter(i=>i.status==='shipped');
+    const el=document.getElementById('list');
+    if(!rows.length){ el.innerHTML='<p class="empty">'+(filter==='shipped'?'Nothing shipped from ideas yet.':'No ideas yet. Be the first.')+'</p>'; return; }
+    el.innerHTML=rows.map((i,n)=>{ const s=ST[i.status]||ST.under_review; const on=!!m[i.id];
+      return `<div class="card idea rise" style="animation-delay:${n*40}ms"><div class="t"><b>${esc(i.title)}</b>${i.body?`<p>${esc(i.body)}</p>`:''}<span class="chip" style="background:${s[1]}1F;color:${s[1]}"><i></i>${s[0]}</span></div>`+
+        `<button class="vote${on?' on':''}" data-id="${i.id}" aria-pressed="${on}" aria-label="Vote for ${esc(i.title)}"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 2.5 12 9.5H2z" fill="currentColor"/></svg><span class="num">${i.votes}</span></button></div>`; }).join('');
+  }
+  function load(){ Delta.select('ideas?select=id,title,body,status,votes,created_at').then(r=>{all=r;render();}).catch(()=>{document.getElementById('list').innerHTML='<p class="empty">Ideas could not load. Please try again.</p>';}); }
+  document.querySelector('.filters').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b)); Delta.tick(6); render(); });
+  document.getElementById('list').addEventListener('click',async e=>{
+    const b=e.target.closest('.vote'); if(!b||b.disabled) return;
+    const id=b.dataset.id, m=mine(), was=!!m[id], idea=all.find(i=>i.id===id);
+    // Show it straight away, then confirm with the server.
+    b.classList.toggle('on',!was); b.setAttribute('aria-pressed',String(!was)); b.querySelector('.num').textContent=idea.votes+(was?-1:1); Delta.tick(was?6:14);
+    b.disabled=true;
+    try{ const n=await Delta.rpc('toggle_vote',{p_idea:id,p_voter:Delta.voterId()}); idea.votes=n; if(was) delete m[id]; else m[id]=1; saveMine(m); b.querySelector('.num').textContent=n; }
+    catch(err){ b.classList.toggle('on',was); b.querySelector('.num').textContent=idea.votes; Delta.toast(err.message); }
+    b.disabled=false;
+  });
+  const title=document.getElementById('ititle'), more=document.getElementById('imore');
+  title.addEventListener('input',()=>more.classList.toggle('on',title.value.trim().length>2));
+  document.getElementById('suggest').addEventListener('submit',async e=>{
+    e.preventDefault(); const t=title.value.trim(); if(t.length<3){ title.focus(); Delta.toast('Write your idea in a few words first.'); return; }
+    const btn=document.getElementById('isend'); btn.disabled=true; btn.textContent='Sending…';
+    try{ await Delta.rpc('submit_idea',{p_title:t,p_body:document.getElementById('ibody').value.trim()}); title.value=''; document.getElementById('ibody').value=''; more.classList.remove('on'); Delta.tick(14); Delta.toast('Thanks! Your idea shows up after a quick check.'); }
+    catch(err){ Delta.toast(err.message); }
+    btn.disabled=false; btn.textContent='Suggest';
+  });
+  if(location.hash==='#suggest') setTimeout(()=>title.focus(),400);
+  load();
+})();
+</script>
+</body>
+</html>
