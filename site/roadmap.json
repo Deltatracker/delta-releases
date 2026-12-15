@@ -1,14 +1,57 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "Notion roadmap, items ticked Public",
   "items": [
-    {"title": "Delta Live", "note": "Your workout, medicine or rest timer by the camera, over any app.", "status": "building", "area": "Live & widgets"},
-    {"title": "Food by photo", "note": "Snap a meal. Delta finds each part of the plate and counts it, Indian food included.", "status": "building", "area": "Health insights"},
-    {"title": "Workouts and plans", "note": "More workout types, quick strength logging and a weekly plan that adapts to your body.", "status": "next", "area": "Health insights"},
-    {"title": "Units (miles, pounds, °F)", "note": "Miles, pounds and °F, following your phone.", "status": "next", "area": "Updates & app"},
-    {"title": "Multi-language support", "note": "Delta in more languages.", "status": "next", "area": "Updates & app"},
-    {"title": "Public beta on Google Play", "note": "Anyone can install Delta from Google Play.", "status": "shipped", "area": "Growth", "version": "0.243"},
-    {"title": "Circa period tracker", "note": "Log a period in one tap and see where you are in your cycle.", "status": "shipped", "area": "Health insights", "version": "0.200"},
-    {"title": "Live heart rate widget", "note": "Your heart rate, live on your home screen.", "status": "shipped", "area": "Live & widgets", "version": "0.97"}
+    {
+      "title": "Delta Live",
+      "note": "Your workout, medicine or rest timer by the camera, over any app.",
+      "status": "building",
+      "area": "Live & widgets"
+    },
+    {
+      "title": "Food logging by scan",
+      "note": "Scan your meal with the camera and Delta logs it, counting each part of the plate. Indian food included.",
+      "status": "building",
+      "area": "Health insights"
+    },
+    {
+      "title": "Workouts and plans",
+      "note": "More workout types, quick strength logging and a weekly plan that adapts to your body.",
+      "status": "next",
+      "area": "Health insights"
+    },
+    {
+      "title": "Units (miles, pounds, °F)",
+      "note": "Miles, pounds and °F, following your phone.",
+      "status": "next",
+      "area": "Updates & app"
+    },
+    {
+      "title": "Multi-language support",
+      "note": "Delta in more languages.",
+      "status": "next",
+      "area": "Updates & app"
+    },
+    {
+      "title": "Public beta on Google Play",
+      "note": "Anyone can install Delta from Google Play.",
+      "status": "shipped",
+      "area": "Growth",
+      "version": "0.243"
+    },
+    {
+      "title": "Circa period tracker",
+      "note": "Log a period in one tap and see where you are in your cycle.",
+      "status": "shipped",
+      "area": "Health insights",
+      "version": "0.200"
+    },
+    {
+      "title": "Live heart rate widget",
+      "note": "Your heart rate, live on your home screen.",
+      "status": "shipped",
+      "area": "Live & widgets",
+      "version": "0.97"
+    }
   ]
 }
