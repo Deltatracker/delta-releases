@@ -49,7 +49,7 @@
     <div class="panel" aria-hidden="true">
       <div class="ask">What would you like to do?</div>
       <div class="grid">
-        ${tile(root + 'ideas/#suggest', '#B9AEFF', 'Suggest an idea', 'Vote on others too', ICON.ideas)}
+        ${tile(root + 'ideas/#suggest', '#B9AEFF', 'Feature request', 'Vote on others too', ICON.ideas)}
         ${tile(root + 'report/', '#FFB25E', 'Report a bug', 'Private to Delta', ICON.report)}
         ${communityTile}
         ${tile(CONFIG.play, '#3DEBB0', 'Get Delta', 'Google Play', ICON.get, true)}
