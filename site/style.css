@@ -130,3 +130,11 @@ button, input, textarea { font: inherit; color: inherit; }
 footer.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 46px; font-size: 13px; color: var(--ink2); }
 footer.foot a:hover { color: var(--ink); }
 .fine { text-align: center; font-size: 12px; color: var(--ink3); margin-top: 10px; }
+
+/* one page, four views */
+[data-view] { display: none; }
+[data-view].on { display: block; }
+[data-view].enter { animation: viewin 340ms var(--snap); }
+@keyframes viewin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.skel { border-radius: 22px; margin-top: 10px; height: 96px; background: linear-gradient(90deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.07) 40%, rgba(255,255,255,0.035) 80%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }

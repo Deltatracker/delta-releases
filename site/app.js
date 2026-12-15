@@ -84,17 +84,7 @@
       setLamp(X[k] - 14, 28);
     }
   }
-  // Animate from the tab the visitor just left (multi-page site, so the bar picks up where it was).
-  activate(page, store.sget('delta_tab'));
-  store.sset('delta_tab', page);
-
-  tabs.forEach(t => t.addEventListener('click', (e) => {
-    const k = t.dataset.k;
-    if (k === page) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    e.preventDefault(); tick();
-    activate(k, page);
-    setTimeout(() => { location.href = t.href; }, reduce ? 0 : 230);
-  }));
+  activate(page);
 
   const plus = dock.querySelector('.plus');
   function setOpen(o) {
@@ -106,6 +96,61 @@
   plus.addEventListener('click', () => setOpen(!dock.classList.contains('open')));
   scrim.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  // ---------- one page, four views ----------
+  // Every page file holds all four views, so switching is instant and the bar animates in full.
+  const PATH = { home: '', roadmap: 'roadmap/', ideas: 'ideas/', report: 'report/' };
+  const TITLE = { home: 'Delta: sleep, HRV and recovery for Android', roadmap: 'Roadmap · Delta', ideas: 'Ideas · Delta', report: 'Report a bug · Delta' };
+  const BASE = new URL(root || './', location.href);
+  // Fix every relative link to an absolute one now, before the address changes.
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (!/^(https?:|mailto:|#)/.test(h)) a.href = new URL(h, location.href).href;
+  });
+  const views = {};
+  document.querySelectorAll('[data-view]').forEach(v => { views[v.dataset.view] = v; });
+  const hooks = {};
+  let current = page;
+  const viewFor = (url) => {
+    if (url.origin !== BASE.origin || !url.pathname.startsWith(BASE.pathname)) return null;
+    const rest = url.pathname.slice(BASE.pathname.length).replace(/index\.html$/, '');
+    return Object.keys(PATH).find(k => PATH[k] === rest) || null;
+  };
+  function show(k, opts) {
+    opts = opts || {};
+    if (!views[k]) return false;
+    if (k === current) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); if (opts.hash && hooks[k]) hooks[k](opts.hash); return true; }
+    activate(k, current);
+    const old = views[current], nu = views[k];
+    old.classList.remove('on', 'enter');
+    // Entrance animations play once; showing a view again would restart them.
+    old.querySelectorAll('.rise').forEach(el => el.classList.remove('rise'));
+    nu.classList.add('on');
+    if (!reduce) { nu.classList.remove('enter'); void nu.offsetWidth; nu.classList.add('enter'); }
+    window.scrollTo(0, 0);
+    document.title = TITLE[k];
+    document.querySelectorAll('.toplinks a').forEach(a => a.classList.toggle('on', viewFor(new URL(a.href)) === k));
+    if (opts.push) history.pushState({ k }, '', new URL(PATH[k] + (opts.hash || ''), BASE).href);
+    current = k;
+    if (hooks[k]) hooks[k](opts.hash || '');
+    return true;
+  }
+  history.replaceState({ k: page }, '', location.href);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href);
+    const k = viewFor(url);
+    if (!k) return;
+    e.preventDefault();
+    if (dock.classList.contains('open')) setOpen(false);
+    else tick();
+    show(k, { push: true, hash: url.hash });
+  });
+  window.addEventListener('popstate', (e) => {
+    const k = (e.state && e.state.k) || viewFor(new URL(location.href)) || 'home';
+    show(k, { hash: location.hash });
+  });
 
   // ---------- toast ----------
   let toastEl, toastT;
@@ -142,11 +187,12 @@
   }
 
   // Count what's being built for the panel line.
-  fetch(root + 'site/roadmap.json').then(r => r.json()).then(j => {
-    const n = (j.items || []).filter(i => i.status === 'building').length;
-    const el = dock.querySelector('[data-building]');
-    if (el && n) el.textContent = n === 1 ? '1 feature being built now' : `${n} features being built now`;
-  }).catch(() => {});
+  // Count what's being built for the panel line (the roadmap is built into the page).
+  const ROADMAP = window.DELTA_ROADMAP || { items: [] };
+  const nb = ROADMAP.items.filter(i => i.status === 'building').length;
+  const bel = dock.querySelector('[data-building]');
+  if (bel && nb) bel.textContent = nb === 1 ? '1 feature being built now' : `${nb} features being built now`;
 
-  window.Delta = { CONFIG, root, toast, tick, rpc, select, upload, voterId, store, reduce };
+  // A view can ask to run something each time it opens (hooks[k] = fn(hash)).
+  window.Delta = { CONFIG, root, toast, tick, rpc, select, upload, voterId, store, reduce, ROADMAP, onShow: (k, fn) => { hooks[k] = fn; if (current === k) fn(location.hash); }, go: (k) => show(k, { push: true }) };
 })();

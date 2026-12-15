@@ -18,7 +18,77 @@
 <div class="wrap">
 <header class="top"><a class="brand" href="../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="26 26 56 56"><defs><linearGradient id="g" x1="32" y1="72" x2="76" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1FBF8C"/><stop offset="1" stop-color="#9BFFE0"/></linearGradient></defs><path d="M54,30.99 L76.53,70 L31.47,70Z" fill="url(#g)" stroke="url(#g)" stroke-width="7.6" stroke-linejoin="round"/><path d="M34.11,64.65 L44.82,64.65 L49.41,57 L54.77,69.24 L59.36,50.88 L63.95,64.65 L73.89,64.65" fill="none" stroke="#0B0B0D" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 Delta</a><nav class="toplinks"><a href="../roadmap/">Roadmap</a><a href="../ideas/" class="on">Ideas</a><a href="../report/">Report a bug</a></nav></header>
-
+<section data-view="home" class="">
+<style>
+.hero { display:grid; gap:28px; margin-top:34px; }
+.hero h1 { font-family:Sora,sans-serif; font-weight:300; font-size:38px; line-height:44px; letter-spacing:-1px; margin:0; }
+.hero p { font-size:16px; line-height:23px; color:var(--ink2); margin:14px 0 0; max-width:480px; }
+.ctas { display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+.small { font-size:12.5px; color:var(--ink3); margin-top:12px; }
+.today { padding:18px; position:relative; overflow:hidden; }
+.today::before { content:""; position:absolute; inset:0; background:radial-gradient(80% 60% at 85% 0%,rgba(61,235,176,0.14),transparent 70%); }
+.today > * { position:relative; }
+.trow { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink2); }
+.cellrow { display:flex; align-items:flex-end; gap:16px; margin-top:14px; }
+.cell { width:58px; height:92px; border-radius:16px; border:2px solid rgba(61,235,176,0.5); position:relative; padding:5px; display:flex; align-items:flex-end; }
+.cell::after { content:""; position:absolute; left:19px; top:-7px; width:16px; height:6px; border-radius:3px; background:rgba(61,235,176,0.5); }
+.cell b { display:block; width:100%; height:0; border-radius:10px; background:linear-gradient(180deg,var(--mint-hi),var(--mint)); transition:height 1.3s cubic-bezier(.2,.8,.2,1) .3s; }
+.cell.go b { height:72%; }
+.tiles { display:flex; gap:10px; margin-top:16px; }
+.tiles div { flex:1; border-radius:16px; background:rgba(255,255,255,0.04); padding:10px 12px; font-size:12px; color:var(--ink2); }
+.tiles .num { display:block; font-size:22px; margin-top:2px; color:var(--ink); }
+.feats { display:grid; gap:12px; margin-top:14px; }
+.feat { padding:18px; }
+.feat .ic { width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+.feat h3 { font-size:17px; font-weight:600; margin:14px 0 0; }
+.feat p { font-size:14.5px; line-height:21px; color:var(--ink2); margin:6px 0 0; }
+@media (min-width:600px) { .ctas { flex-direction:row; } .feats { grid-template-columns:1fr 1fr; } }
+@media (min-width:900px) {
+  .hero { grid-template-columns:1.1fr .9fr; align-items:center; margin-top:80px; gap:60px; }
+  .hero h1 { font-size:58px; line-height:64px; letter-spacing:-1.6px; }
+  .hero p { font-size:18px; line-height:27px; margin-top:20px; }
+  .today { transform:rotate(-2deg); }
+  .feats { grid-template-columns:repeat(4,1fr); gap:16px; margin-top:80px; }
+}
+</style>
+<section class="hero">
+ <div class="rise">
+  <h1>Your tracker's data, finally clear.</h1>
+  <p>Sleep, HRV and recovery from your fitness tracker. Worked out on your phone, and it stays there.</p>
+  <div class="ctas"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.airdash.app" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="#06140F"/></svg>Get it on Google Play</a><a class="btn" href="../roadmap/">See what's coming</a></div>
+  <div class="small">Android · Fitbit Air and any tracker on Health Connect</div>
+ </div>
+ <div class="card today rise" style="animation-delay:120ms" aria-label="A sample of Delta's Today screen">
+  <div class="trow"><span>Today · sample</span><span class="chip" style="background:rgba(61,235,176,.12);color:var(--mint)"><i></i>Recovered</span></div>
+  <div class="cellrow"><div class="cell" id="cell"><b></b></div><div><div class="num" style="font-size:52px;line-height:52px" data-count="72">0</div><div style="font-size:13px;color:var(--ink2);margin-top:4px">Charge · lasts past bedtime</div></div></div>
+  <div class="tiles"><div>Recovery<span class="num" style="color:var(--mint)">81%</span></div><div>Sleep<span class="num" style="color:var(--lav)">7h 42m</span></div><div>HRV<span class="num">54</span></div></div>
+ </div>
+</section>
+<div class="eyebrow" style="margin:44px 0 0 4px">What Delta does</div>
+<section class="feats">
+ <div class="card feat rise" style="animation-delay:200ms"><div class="ic" style="background:rgba(61,235,176,.13)"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="15" rx="3" fill="none" stroke="#3DEBB0" stroke-width="1.8"/><rect x="7" y="9" width="6" height="6.5" rx="1.2" fill="#3DEBB0"/><rect x="8" y="1" width="4" height="2" rx="1" fill="#3DEBB0"/></svg></div><h3>Charge</h3><p>Your energy today as one number. It drains with effort and stress, refills with rest, and tells you if it lasts until bedtime.</p></div>
+ <div class="card feat rise" style="animation-delay:260ms"><div class="ic" style="background:rgba(185,174,255,.13)"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M1 12c3 0 3-5 6-5s3 7 6 7 3-6 6-6" fill="none" stroke="#B9AEFF" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Sleep as an ocean</h3><p>Deep, light, REM and awake time as waves, with the sleep you actually need after a hard day.</p></div>
+ <div class="card feat rise" style="animation-delay:320ms"><div class="ic" style="background:rgba(127,212,255,.13)"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 3v14M4 6h9M4 10h12M4 14h6" stroke="#7FD4FF" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Your day on one timeline</h3><p>Meals, water, workouts, moods and walks at the time they happened. Log anything in a tap.</p></div>
+ <div class="card feat rise" style="animation-delay:380ms"><div class="ic" style="background:rgba(61,235,176,.13)"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6z" fill="none" stroke="#3DEBB0" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="#3DEBB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Private by design</h3><p>No account, no ads, no tracking. Your health data never leaves your phone.</p></div>
+</section></section><section data-view="roadmap" class="">
+<style>
+.cols { display:grid; gap:26px; margin-top:30px; }
+.col h2 { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:700; margin:0 0 2px 4px; }
+.col h2 i { width:8px; height:8px; border-radius:4px; }
+.col h2 span { font-size:13px; color:var(--ink3); font-weight:400; }
+.rc { padding:15px 16px; border-radius:22px; margin-top:10px; }
+.rc b { display:block; font-size:16px; font-weight:600; }
+.rc p { font-size:14px; line-height:20px; color:var(--ink2); margin:5px 0 0; }
+.rc small { display:block; margin-top:10px; font-size:12px; }
+.more { font-size:13.5px; color:var(--ink3); margin-top:26px; }
+.more a { color:var(--lav); }
+@media (min-width:900px) { .cols { grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; align-items:start; }
+  .col { border-radius:28px; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); padding:18px 14px 16px; } }
+</style>
+<h1 class="h1 rise">Roadmap</h1>
+<p class="sub rise" style="animation-delay:60ms">What's being built and what's next. No dates: things ship when they're ready.</p>
+<div class="cols" id="cols"></div>
+<p class="more">Missing something? <a href="../ideas/#suggest">Suggest an idea →</a></p></section><section data-view="ideas" class="on">
 <style>
 .ilay { display:grid; gap:24px; margin-top:24px; }
 .suggest { padding:6px 6px 6px 18px; border-radius:24px; display:flex; align-items:center; gap:10px; }
@@ -64,7 +134,7 @@ Delta</a><nav class="toplinks"><a href="../roadmap/">Roadmap</a><a href="../idea
    <div class="hint">New ideas appear after a quick check. No name is shown.</div>
   </form>
   <div class="filters" role="tablist"><button class="on" data-f="top">Top</button><button data-f="new">New</button><button data-f="shipped">Shipped</button></div>
-  <div id="list" aria-live="polite"></div>
+  <div id="list" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
  </div>
  <aside class="card how rise" style="animation-delay:160ms">
   <div class="eyebrow">How ideas work</div>
@@ -76,12 +146,90 @@ Delta</a><nav class="toplinks"><a href="../roadmap/">Roadmap</a><a href="../idea
    <li><i style="background:rgba(61,235,176,.13);color:var(--mint)">5</i><div><b>Shipped</b><span>It lands in an update, and you hear about it.</span></div></li>
   </ol>
  </aside>
-</div>
+</div></section><section data-view="report" class="">
+<style>
+.blay { display:grid; gap:24px; margin-top:24px; }
+.lbl { display:block; font-size:13px; color:var(--ink2); margin:18px 0 8px 6px; }
+.in { width:100%; border-radius:20px; padding:14px 16px; outline:none; background:linear-gradient(180deg,var(--card-a),var(--card-b)); border:1px solid var(--hair); border-top-color:var(--hair-top); font-size:16px; transition:border-color 200ms; }
+.in:focus { border-color:rgba(255,178,94,0.55); }
+.in::placeholder { color:var(--ink3); }
+textarea.in { min-height:96px; resize:vertical; line-height:22px; }
+.three { display:grid; gap:10px; grid-template-columns:1fr; }
+.filled { padding:14px 16px; border-radius:22px; display:none; }
+.filled.on { display:block; }
+.filled .ok { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mint); font-weight:600; }
+.drop { margin-top:16px; height:68px; border-radius:20px; border:1.5px dashed rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; color:var(--ink2); cursor:pointer; transition:border-color 200ms, background 200ms; position:relative; overflow:hidden; }
+.drop:hover, .drop.over { border-color:rgba(255,178,94,0.6); background:rgba(255,178,94,0.05); }
+.drop input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.drop img { height:48px; border-radius:8px; }
+.send { margin-top:24px; width:100%; height:52px; border-radius:26px; }
+.done { display:none; padding:26px 22px; text-align:center; margin-top:24px; }
+.done.on { display:block; animation:rise 500ms var(--snap); }
+.done svg { margin:0 auto; display:block; }
+.done path { stroke-dasharray:1 1; stroke-dashoffset:1; animation:drawn 600ms cubic-bezier(.35,.1,.25,1) 150ms forwards; }
+@keyframes drawn { to { stroke-dashoffset:0; } }
+.side .card { padding:22px; }
+.side p { font-size:14.5px; line-height:22px; color:var(--ink2); margin:12px 0 0; }
+.side p.w { color:var(--ink); }
+@media (min-width:600px) { .three { grid-template-columns:1fr 1fr 1fr; } }
+@media (min-width:900px) { .blay { grid-template-columns:1fr 340px; gap:28px; align-items:start; margin-top:30px; } .send { width:220px; } }
+</style>
+<h1 class="h1 rise">Report a bug</h1>
+<p class="sub rise" style="animation-delay:60ms">Only Delta's maker sees reports. Every one is read.</p>
+<div class="blay">
+ <form id="bug" class="rise" style="animation-delay:100ms" autocomplete="off" novalidate>
+  <div class="card filled" id="filled"><div class="ok"><svg width="14" height="14" viewBox="0 0 14 14"><path d="m3 7.4 2.6 2.6L11 4.6" fill="none" stroke="#3DEBB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Filled in by Delta</div><div id="filledtext" style="font-size:14.5px;margin-top:6px"></div></div>
+  <div class="three" id="three">
+   <div><label class="lbl" for="bver" style="margin-top:0">Delta version</label><input class="in" id="bver" maxlength="40" placeholder="e.g. 0.243"></div>
+   <div><label class="lbl" for="bphone" style="margin-top:0">Phone</label><input class="in" id="bphone" maxlength="80" placeholder="e.g. Pixel 9"></div>
+   <div><label class="lbl" for="band" style="margin-top:0">Android version</label><input class="in" id="band" maxlength="40" placeholder="e.g. 16"></div>
+  </div>
+  <label class="lbl" for="bwhat">What happened?</label>
+  <textarea class="in" id="bwhat" maxlength="4000" placeholder="The alarm screen closed when I tapped Snooze…" required></textarea>
+  <label class="lbl" for="bsteps">How can it be made to happen again?</label>
+  <textarea class="in" id="bsteps" maxlength="4000" placeholder="1. Open Sleep  2. Tap Wake me…" style="min-height:76px"></textarea>
+  <div id="crashwrap" style="display:none"><label class="lbl" for="bcrash">Crash details (Delta copied them for you: long-press and paste)</label>
+  <textarea class="in" id="bcrash" maxlength="20000" placeholder="Paste here" style="min-height:70px;font-size:13px"></textarea></div>
+  <label class="drop" id="drop"><input type="file" id="bshot" accept="image/png,image/jpeg,image/webp"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z" fill="none" stroke="#A7A39C" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="#A7A39C" stroke-width="1.8"/></svg><span id="droptext">Add a screenshot</span></label>
+  <div class="hint" style="font-size:12.5px;color:var(--ink3);margin:8px 0 0 6px">Check it doesn't show anything you want to keep private.</div>
+  <label class="lbl" for="bemail">Email, if you want a reply (optional)</label>
+  <input class="in" id="bemail" type="email" maxlength="200" placeholder="you@example.com">
+  <input type="text" id="bweb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+  <button class="btn amber send" id="bsend" type="submit">Send report</button>
+ </form>
+ <div class="card done" id="done"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="rgba(61,235,176,0.12)"/><path pathLength="1" d="m17 28 7 7 14-15" fill="none" stroke="#3DEBB0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font-size:19px;font-weight:600;margin-top:14px">Sent. Thank you.</div><p class="sub" style="margin:8px auto 0">If it's a real bug, it goes on the fix list, and the fix is named in that update's What's new.</p><button class="btn" type="button" style="margin-top:18px" id="again">Report another</button></div>
+ <aside class="side rise" style="animation-delay:160ms">
+  <div class="card"><div class="eyebrow">What happens next</div><p class="w">Your report goes privately to Delta's maker. If it's a real bug, it goes on the fix list, and the fix is named in that update's What's new.</p><p>Add your email if you'd like a reply. It's used only for this report.</p></div>
+  <div class="card" style="margin-top:14px"><div class="eyebrow">Quicker from the app</div><p>In Delta, open You → Report a bug. Your Delta version and phone are filled in for you.</p><p>Live heart rate not connecting? Today → Heart rate card → Connection details → Copy details, and paste it above.</p></div>
+ </aside>
+</div></section>
 <footer class="foot"><a href="../privacy/">Privacy</a><a href="mailto:deltalabs.app@gmail.com">Contact</a><a href="https://play.google.com/store/apps/details?id=com.airdash.app" target="_blank" rel="noopener">Google Play</a></footer>
 <div class="fine">Delta isn't a medical device.</div>
 </div>
-<script src="../site/app.js"></script>
+<script>window.DELTA_ROADMAP={"updated": "2026-12-14", "source": "Notion roadmap, items ticked Public", "items": [{"title": "Delta Live", "note": "Your workout, medicine or rest timer by the camera, over any app.", "status": "building", "area": "Live & widgets"}, {"title": "Food by photo", "note": "Snap a meal. Delta finds each part of the plate and counts it, Indian food included.", "status": "building", "area": "Health insights"}, {"title": "Workouts and plans", "note": "More workout types, quick strength logging and a weekly plan that adapts to your body.", "status": "next", "area": "Health insights"}, {"title": "Units (miles, pounds, °F)", "note": "Miles, pounds and °F, following your phone.", "status": "next", "area": "Updates & app"}, {"title": "Multi-language support", "note": "Delta in more languages.", "status": "next", "area": "Updates & app"}, {"title": "Public beta on Google Play", "note": "Anyone can install Delta from Google Play.", "status": "shipped", "area": "Growth", "version": "0.243"}, {"title": "Circa period tracker", "note": "Log a period in one tap and see where you are in your cycle.", "status": "shipped", "area": "Health insights", "version": "0.200"}, {"title": "Live heart rate widget", "note": "Your heart rate, live on your home screen.", "status": "shipped", "area": "Live & widgets", "version": "0.97"}]};</script><script src="../site/app.js"></script>
 <script>
+Delta.onShow("home", (function(){ let done=false; return function(){ if(done) return; done=true;
+  const cell=document.getElementById('cell'); const n=document.querySelector('[data-count]');
+  requestAnimationFrame(()=>cell.classList.add('go'));
+  const to=+n.dataset.count, t0=performance.now()+300, dur=1300;
+  function f(t){ const p=Math.min(1,Math.max(0,(t-t0)/dur)); const e=1-Math.pow(1-p,3); n.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f); }
+  if (Delta.reduce) n.textContent=to; else requestAnimationFrame(f);
+}; })());
+</script><script>
+(function(){
+  const AREA={'Health insights':'#3DEBB0','Live & widgets':'#FF5C7A','Updates & app':'#7FD4FF','Growth':'#FFB25E','Delta Intelligence':'#B9AEFF'};
+  const COLS=[['building','Building now','#3DEBB0',true],['next','Next','#7FD4FF',false],['shipped','Shipped','#6E6A64',false]];
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  Promise.resolve(Delta.ROADMAP).then(j=>{
+    let d=0;
+    document.getElementById('cols').innerHTML=COLS.map(([k,label,c,pulse])=>{
+      const items=j.items.filter(i=>i.status===k);
+      return `<section class="col"><h2><i style="background:${c};box-shadow:0 0 10px ${c};${pulse?'animation:pulse 1.6s ease-in-out infinite':''}"></i>${label}<span>${items.length}</span></h2>`+
+        items.map(i=>`<div class="card rc rise" style="animation-delay:${(d++)*50}ms"><b>${esc(i.title)}</b><p>${esc(i.note||'')}</p><small style="color:${AREA[i.area]||'#A7A39C'}">${i.version?'Delta '+esc(i.version):esc(i.area||'')}</small></div>`).join('')+'</section>';
+    }).join('');
+  }).catch(()=>{document.getElementById('cols').innerHTML='<p class="sub">The roadmap could not load. Please try again.</p>';});
+})();
+</script><script>
 (function(){
   const ST={under_review:['Under review','#A7A39C'],on_roadmap:['On the roadmap','#7FD4FF'],building:['Building now','#3DEBB0'],shipped:['Shipped','#3DEBB0']};
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -120,8 +268,38 @@ Delta</a><nav class="toplinks"><a href="../roadmap/">Roadmap</a><a href="../idea
     catch(err){ Delta.toast(err.message); }
     btn.disabled=false; btn.textContent='Suggest';
   });
-  if(location.hash==='#suggest') setTimeout(()=>title.focus(),400);
+  Delta.onShow('ideas', h=>{ if(h==='#suggest') setTimeout(()=>title.focus(),350); });
   load();
+})();
+</script><script>
+(function(){
+  const q=new URLSearchParams(location.search), fromApp=q.get('src')==='app';
+  const $=id=>document.getElementById(id);
+  const clip=s=>(s||'').slice(0,80);
+  if(fromApp){ $('bver').value=clip(q.get('v')); $('bphone').value=clip(q.get('phone')); $('band').value=clip(q.get('android'));
+    $('filledtext').textContent=['Delta '+$('bver').value,$('bphone').value,'Android '+$('band').value].filter(s=>s.trim()).join(' · ');
+    $('filled').classList.add('on'); $('three').style.display='none'; if(q.get('crash')==='1') $('crashwrap').style.display='block'; }
+  let file=null;
+  const drop=$('drop');
+  $('bshot').addEventListener('change',e=>{ file=e.target.files[0]||null; if(!file) return;
+    if(file.size>6*1024*1024){ Delta.toast('That image is over 6 MB. Try a smaller one.'); file=null; e.target.value=''; return; }
+    const url=URL.createObjectURL(file); $('droptext').innerHTML='<img src="'+url+'" alt=""> Screenshot added. Tap to change.'; Delta.tick(8); });
+  ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+  $('again').addEventListener('click',()=>{ $('bug').reset(); file=null; $('droptext').textContent='Add a screenshot'; $('bsend').disabled=false; $('bsend').textContent='Send report'; $('done').classList.remove('on'); $('bug').style.display=''; });
+  $('bug').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if($('bweb').value) return; // bots fill hidden fields
+    const what=$('bwhat').value.trim(); if(what.length<3){ $('bwhat').focus(); Delta.toast('Tell us what happened first.'); return; }
+    const email=$('bemail').value.trim(); if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $('bemail').focus(); Delta.toast('That email looks incomplete.'); return; }
+    const b=$('bsend'); b.disabled=true; b.textContent='Sending…';
+    try{
+      let shot=''; if(file) shot=await Delta.upload(file);
+      await Delta.rpc('submit_bug',{p_what:what,p_steps:$('bsteps').value.trim(),p_version:$('bver').value.trim(),p_phone:$('bphone').value.trim(),
+        p_android:$('band').value.trim(),p_crash:$('bcrash').value.trim(),p_email:email,p_screenshot:shot,p_source:fromApp?'app':'web'});
+      Delta.tick(18); $('bug').style.display='none'; $('done').classList.add('on'); window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){ Delta.toast(err.message); b.disabled=false; b.textContent='Send report'; }
+  });
 })();
 </script>
 </body>
