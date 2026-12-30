@@ -186,12 +186,13 @@
     return v;
   }
 
-  // Count what's being built for the panel line.
   // Count what's being built for the panel line (the roadmap is built into the page).
   const ROADMAP = window.DELTA_ROADMAP || { items: [] };
   const nb = ROADMAP.items.filter(i => i.status === 'building').length;
   const bel = dock.querySelector('[data-building]');
   if (bel && nb) bel.textContent = nb === 1 ? '1 feature being built now' : `${nb} features being built now`;
+  const nr = ROADMAP.items.filter(i => i.status === 'review').length;
+  if (bel && !nb && nr) bel.textContent = nr === 1 ? '1 feature in Google review' : `${nr} features in Google review`;
 
   // A view can ask to run something each time it opens (hooks[k] = fn(hash)).
   window.Delta = { CONFIG, root, toast, tick, rpc, select, upload, voterId, store, reduce, ROADMAP, onShow: (k, fn) => { hooks[k] = fn; if (current === k) fn(location.hash); }, go: (k) => show(k, { push: true }) };
