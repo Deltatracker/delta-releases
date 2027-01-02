@@ -1,25 +1,7 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "source": "Notion roadmap, items ticked Public",
   "items": [
-    {
-      "title": "Delta Live",
-      "note": "Your workout, reminders or rest timer by the camera, over any app.",
-      "status": "review",
-      "area": "Live & widgets"
-    },
-    {
-      "title": "Food logging by scan",
-      "note": "Scan your meal with the camera and Delta logs it, counting each part of the plate. Indian food included.",
-      "status": "review",
-      "area": "Health insights"
-    },
-    {
-      "title": "Reminders",
-      "note": "Name your own reminders, see them all on one page and drag to change the time.",
-      "status": "review",
-      "area": "Updates & app"
-    },
     {
       "title": "Workouts and plans",
       "note": "More workout types, quick strength logging and a weekly plan that adapts to your body.",
@@ -37,6 +19,27 @@
       "note": "Delta in more languages.",
       "status": "next",
       "area": "Updates & app"
+    },
+    {
+      "title": "Delta Live",
+      "note": "Your workout, reminders or rest timer by the camera, over any app.",
+      "status": "shipped",
+      "area": "Live & widgets",
+      "version": "0.300"
+    },
+    {
+      "title": "Food logging by scan",
+      "note": "Scan your meal with the camera and Delta logs it, counting each part of the plate. Indian food included.",
+      "status": "shipped",
+      "area": "Health insights",
+      "version": "0.300"
+    },
+    {
+      "title": "Reminders",
+      "note": "Name your own reminders, see them all on one page and drag to change the time.",
+      "status": "shipped",
+      "area": "Updates & app",
+      "version": "0.300"
     },
     {
       "title": "Public beta on Google Play",

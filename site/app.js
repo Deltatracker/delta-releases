@@ -193,6 +193,8 @@
   if (bel && nb) bel.textContent = nb === 1 ? '1 feature being built now' : `${nb} features being built now`;
   const nr = ROADMAP.items.filter(i => i.status === 'review').length;
   if (bel && !nb && nr) bel.textContent = nr === 1 ? '1 feature in Google review' : `${nr} features in Google review`;
+  const nx = ROADMAP.items.filter(i => i.status === 'next').length;
+  if (bel && !nb && !nr && nx) bel.textContent = nx === 1 ? '1 feature up next' : `${nx} features up next`;
 
   // A view can ask to run something each time it opens (hooks[k] = fn(hash)).
   window.Delta = { CONFIG, root, toast, tick, rpc, select, upload, voterId, store, reduce, ROADMAP, onShow: (k, fn) => { hooks[k] = fn; if (current === k) fn(location.hash); }, go: (k) => show(k, { push: true }) };
